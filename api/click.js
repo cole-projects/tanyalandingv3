@@ -1,6 +1,6 @@
 /**
- * An ad visitor tapped "Text TanyaTalk": pass their ref code + Meta click id to the TanyaTalk bot,
- * which reports one Lead to Meta when that exact text arrives. Adds the visitor's IP and browser
+ * An ad visitor tapped "Text TanyaTalk": pass a random tap id + their Meta click id to the TanyaTalk
+ * bot, which attaches the click to the Lead when that visitor's text is the only one it could be. Adds the visitor's IP and browser
  * (Meta uses them to match the click). The shared secret stays on the server.
  */
 const CODE_RE = /^[2-9A-HJ-NP-Z]{5}$/;

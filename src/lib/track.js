@@ -18,9 +18,10 @@ export function track(eventName) {
 
 /* ---- Ad visitors: tie their text to the ad click ------------------------------------------------
  * Visitors who arrive from a Facebook/Instagram click carry a click id (fbclid in the URL, kept by the
- * Pixel as the _fbc cookie). For them only, the prefilled text gets a short ref code, and the code +
- * click id go to the TanyaTalk bot (via api/click.js). When that text arrives, the bot reports one
- * "Lead" to Meta. Everyone else gets the plain "hey tanya", and nothing is sent.
+ * Pixel as the _fbc cookie). When they tap, the click id goes to the TanyaTalk bot (via api/click.js)
+ * under a random tap id. Everyone's text is the plain "hey tanya" (no visible code): the bot reports
+ * every brand-new number to Meta by its hashed phone, and attaches this click when it was the only
+ * ad tap in the last few minutes.
  */
 const FBCLID_KEY = "tt_fbclid";
 const CLICK_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
@@ -65,10 +66,6 @@ export function makeRefCode() {
   return Array.from(bytes, (b) => CODE_ALPHABET[b % CODE_ALPHABET.length]).join("");
 }
 
-export function smsLinkWithRef(code) {
-  return code ? SMS_LINK.replace(/body=([^&]*)/, (_, body) => `body=${body}%20(ref%20${code})`) : SMS_LINK;
-}
-
 /** Primary action everywhere on the page: record the click, then open iMessage. */
 export function startIMessage() {
   track("StartIMessage");
@@ -82,5 +79,5 @@ export function startIMessage() {
       keepalive: true,
     }).catch(() => {});
   }
-  window.location.href = smsLinkWithRef(code);
+  window.location.href = SMS_LINK;
 }
