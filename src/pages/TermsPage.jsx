@@ -36,7 +36,7 @@ export default function TermsPage() {
           </p>
           <p className={p}>
             Starting is completely free. Your first 15 messages require no credit card and no signup. Just start the
-            conversation. If you want to keep going after that, a subscription is $21 per month. You can cancel anytime
+            conversation. If you want to keep going after that, a subscription is $10 per month. You can cancel anytime
             by texting “cancel subscription” and you will never be charged without choosing to continue.
           </p>
           <p className={p}>
